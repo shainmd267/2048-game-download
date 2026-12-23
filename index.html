@@ -106,7 +106,7 @@ gtag('config', 'G-G11DQYHWLE');
     <h1 data-i18n="title">2048 বাংলা গেম</h1>
     <p class="subtitle" data-i18n="subtitle">অফলাইনে খেলার জন্য ফ্রি 2048 পাজল গেম Android অ্যাপটি ডাউনলোড করুন।</p>
 
-    <a class="download-btn" href="https://github.com/shainmd267/2048-game-download/releases/latest/download/app-release.apk" data-i18n="apkBtn" download>📥 APK ডাউনলোড করুন</a>
+    <a class="download-btn" href="https://github.com/shainmd267/2048-game-download/releases/latest/download/app-debug.apk" data-i18n="apkBtn" download>📥 APK ডাউনলোড করুন</a>
     <div class="note" data-i18n="installNote">ডাউনলোড শেষ হলে ফাইলে ক্লিক করে ইনস্টল করুন।</div>
 
     <ul class="features">
@@ -201,19 +201,31 @@ const translations={
 
 const langSelect=document.querySelector('#langSelect');
 const themeBtn=document.querySelector('#themeBtn');
+
+function detectDeviceLang(){
+  const raw=(navigator.languages && navigator.languages[0]) || navigator.language || navigator.userLanguage || 'en';
+  const code=raw.toLowerCase().slice(0,2);
+  if(translations[code]) return code;
+  return 'en';
+}
+
 let curLang='bn';
-
 try{
-  curLang=localStorage.getItem('2048-lang')||'bn';
+  const saved=localStorage.getItem('2048-lang');
+  curLang=saved ? saved : detectDeviceLang();
   if(localStorage.getItem('2048-theme')==='dark')document.body.classList.add('dark');
-}catch(e){}
+}catch(e){
+  curLang=detectDeviceLang();
+}
 
-function t(key){return (translations[curLang]&&translations[curLang][key])||translations.bn[key]||key}
+function t(key){return (translations[curLang]&&translations[curLang][key])||translations.en[key]||key}
 
-function applyLang(lang){
-  if(!translations[lang])lang='bn';
+function applyLang(lang, save=false){
+  if(!translations[lang])lang='en';
   curLang=lang;
-  try{localStorage.setItem('2048-lang',lang)}catch(e){}
+  if(save){
+    try{localStorage.setItem('2048-lang',lang)}catch(e){}
+  }
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
   langSelect.value=lang;
@@ -221,7 +233,7 @@ function applyLang(lang){
   themeBtn.textContent=document.body.classList.contains('dark')?t('light'):t('dark');
 }
 
-langSelect.onchange=e=>applyLang(e.target.value);
+langSelect.onchange=e=>applyLang(e.target.value, true);
 themeBtn.onclick=()=>{
   document.body.classList.toggle('dark');
   const isDark=document.body.classList.contains('dark');
@@ -229,8 +241,9 @@ themeBtn.onclick=()=>{
   themeBtn.textContent=isDark?t('light'):t('dark');
 };
 
-applyLang(curLang);
+applyLang(curLang, false);
 })();
 </script>
 </body>
 </html>
+
