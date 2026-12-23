@@ -56,8 +56,11 @@ body.dark .seo-info a{color:#74c69d}
 body.dark .note{color:#9ca3af}
 
 main{width:min(94vw,440px)}
-.top-controls{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:12px}
+.top-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:12px}
 .ctrl-btn,select{border:1px solid #b8d8cc;border-radius:6px;background:#fff;color:#114232;font-weight:600;padding:6px 10px;font-size:12px;cursor:pointer}
+.lang-wrap{display:flex;align-items:center;gap:5px}
+.lang-label{font-size:12px;font-weight:700;color:#114232}
+body.dark .lang-label{color:#e6f4ee}
 
 .card{background:#ffffff;padding:28px 22px;border-radius:16px;box-shadow:0 6px 20px rgba(17,66,50,.08);text-align:center}
 .app-icon{width:88px;height:88px;border-radius:20px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.15);margin-bottom:12px}
@@ -93,12 +96,15 @@ gtag('config', 'G-G11DQYHWLE');
 <main>
   <div class="top-controls">
     <button type="button" class="ctrl-btn" id="themeBtn">🌙 ডার্ক</button>
-    <select id="langSelect" aria-label="Language">
-      <option value="bn">বাংলা</option>
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-      <option value="ar">العربية</option>
-    </select>
+    <div class="lang-wrap">
+      <span class="lang-label" data-i18n="langLabel">🌐 ভাষা:</span>
+      <select id="langSelect" aria-label="Language">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
   </div>
 
   <div class="card">
@@ -130,6 +136,7 @@ gtag('config', 'G-G11DQYHWLE');
 (()=>{
 const translations={
   bn:{
+    langLabel:'🌐 ভাষা:',
     title:'2048 বাংলা গেম',
     subtitle:'অফলাইনে খেলার জন্য ফ্রি 2048 পাজল গেম Android অ্যাপটি ডাউনলোড করুন।',
     apkBtn:'📥 APK ডাউনলোড করুন',
@@ -147,6 +154,7 @@ const translations={
     light:'☀️ লাইট'
   },
   en:{
+    langLabel:'🌐 Language:',
     title:'2048 Bangla Game',
     subtitle:'Download the free 2048 puzzle game Android APK to play offline.',
     apkBtn:'📥 Download APK',
@@ -164,6 +172,7 @@ const translations={
     light:'☀️ Light'
   },
   hi:{
+    langLabel:'🌐 भाषा:',
     title:'2048 বাংলা गेम',
     subtitle:'ऑफ़लाइन खेलने के लिए मुफ़्त 2048 पज़ल गेम Android ऐप डाउनलोड करें।',
     apkBtn:'📥 APK डाउनलोड करें',
@@ -181,6 +190,7 @@ const translations={
     light:'☀️ लाइट'
   },
   ar:{
+    langLabel:'🌐 اللغة:',
     title:'لعبة 2048',
     subtitle:'قم بتحميل تطبيق لعبة الألغاز 2048 المجاني لنظام أندرويد واللعب بدون إنترنت.',
     apkBtn:'📥 تحميل APK',
@@ -246,4 +256,3 @@ applyLang(curLang, false);
 </script>
 </body>
 </html>
-
